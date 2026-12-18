@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillForge AI - a learning, assessment and certificate demo platform.">
+<title>SkillForge AI | Learn. Practice. Prove.</title>
+<style>
+:root{--bg:#f5f7fc;--panel:#fff;--ink:#172033;--muted:#69758b;--line:#e5eaf3;--primary:#5b5ce2;--primary2:#7778f5;--soft:#eeefff;--green:#16845b;--amber:#a86609;--shadow:0 12px 35px rgba(28,39,75,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5859df,#9992ff);display:grid;place-items:center;color:#fff;font-weight:900}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.5px}.top-actions{display:flex;gap:10px;align-items:center}.lang{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px;color:var(--ink)}.user-pill{font-size:13px;color:var(--muted);padding:8px 12px;background:#f4f5fb;border-radius:20px}.layout{display:grid;grid-template-columns:230px 1fr;max-width:1440px;margin:auto}.sidebar{padding:28px 16px;border-right:1px solid var(--line);min-height:calc(100vh - 72px);background:#fbfcff}.nav-label{font-size:10px;color:#9aa4b6;font-weight:800;letter-spacing:1.5px;padding:10px 12px}.nav-btn{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#637087;font-weight:650;margin:2px 0;display:flex;gap:12px;align-items:center}.nav-btn:hover,.nav-btn.active{background:var(--soft);color:var(--primary)}.nav-btn span:first-child{width:20px;text-align:center}.side-note{margin:32px 5px 0;padding:15px;background:#f0f0ff;border:1px solid #e2e2ff;border-radius:13px;font-size:12px;color:#5e61a9;line-height:1.5}.main{padding:34px clamp(20px,4vw,55px) 60px;min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:var(--primary);text-transform:uppercase}.welcome h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.2px;margin:8px 0}.welcome p{color:var(--muted);margin:0;line-height:1.6}.primary,.secondary,.ghost{border:0;border-radius:10px;padding:11px 16px;font-weight:700}.primary{background:var(--primary);color:white;box-shadow:0 7px 16px #5b5ce233}.primary:hover{background:#4849c9}.secondary{background:var(--soft);color:var(--primary)}.ghost{background:#fff;border:1px solid var(--line);color:#526078}.hero{background:linear-gradient(115deg,#25265f,#4546a9 62%,#7776ec);border-radius:20px;color:white;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;position:relative;box-shadow:var(--shadow)}.hero:after{content:"✦";position:absolute;font-size:190px;right:22%;top:-65px;color:#ffffff12}.hero h2{font-size:25px;margin:0 0 8px;position:relative;z-index:1}.hero p{color:#e1e2ff;margin:0 0 18px;max-width:540px;line-height:1.55;position:relative;z-index:1}.hero .primary{background:white;color:#4546a9;position:relative;z-index:1}.hero-stat{position:relative;z-index:1;text-align:center;min-width:115px}.hero-stat strong{font-size:36px;display:block}.hero-stat span{font-size:11px;color:#e1e2ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}.stat,.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 14px rgba(28,39,75,.025)}.stat{padding:17px 19px}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;font-size:25px;margin-top:5px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.course{padding:18px}.course-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#f0efff;margin-bottom:13px}.course h3{font-size:16px;margin:0 0 7px}.course p{font-size:12px;color:var(--muted);line-height:1.5;min-height:37px;margin:0 0 15px}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:13px}.progress{height:7px;background:#edf0f6;border-radius:10px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,#5b5ce2,#9a8cff);border-radius:10px}.course-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.tag{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:#f0f1f7;color:#667188}.page{display:none}.page.active{display:block}.panel{padding:22px}.panel h2{margin:0 0 8px;font-size:20px}.muted{color:var(--muted);line-height:1.6}.roadmap{margin-top:20px;display:grid;gap:12px}.road-item{display:flex;gap:14px;padding:15px;border:1px solid var(--line);border-radius:12px;align-items:flex-start}.stepno{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:800;flex:none}.road-item h3{font-size:14px;margin:1px 0 5px}.road-item p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f6e5bf;border-radius:10px;color:#82580f;font-size:12px;line-height:1.5;margin:15px 0}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;font-weight:750;color:#4e5a70}.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;color:var(--ink);width:100%}.quiz-question{padding:17px 0;border-bottom:1px solid var(--line)}.quiz-question:last-child{border:0}.quiz-question h3{font-size:14px;margin:0 0 12px}.option{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:9px;margin:7px 0;font-size:13px;cursor:pointer}.option:hover{border-color:#aaaaff;background:#fafaff}.option input{margin-right:8px;accent-color:var(--primary)}.result{padding:18px;border-radius:12px;background:#f0f9f5;border:1px solid #ccebdd;margin-top:18px;color:#176746}.certificate{border:8px double #c9b978;padding:35px;text-align:center;background:#fffdf5;color:#39351f;max-width:760px;margin:20px auto}.certificate .cert-title{font-family:Georgia,serif;font-size:34px;color:#8b702c;margin:15px 0}.certificate h2{font-family:Georgia,serif;font-size:25px}.certificate .cert-name{font-size:28px;border-bottom:1px solid #c9b978;display:inline-block;padding:8px 25px;margin:15px}.profile-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.profile-row:last-child{border:0}.empty{padding:28px;text-align:center;color:var(--muted);background:#fafbfe;border:1px dashed #dce2ed;border-radius:12px}.footer{text-align:center;color:#98a1b1;font-size:11px;margin-top:42px}.mobile-menu{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;min-height:0;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line);position:sticky;top:72px;z-index:4}.nav-label,.side-note{display:none}.nav-btn{white-space:nowrap;width:auto;padding:10px}.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topbar{padding:0 14px;height:64px}.user-pill{display:none}.layout{display:block}.sidebar{top:64px}.main{padding:23px 15px 45px}.welcome{display:block}.welcome>.primary{margin-top:16px}.hero{padding:23px;display:block}.hero-stat{text-align:left;margin-top:15px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.stat small{font-size:10px}.course-grid{grid-template-columns:1fr}.section-head{align-items:flex-start}.certificate{padding:18px 10px}.certificate .cert-title{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">S</div><div>SkillForge AI<small>LEARN · PRACTICE · PROVE</small></div></div>
+  <div class="top-actions"><select class="lang" id="language" aria-label="Choose language"><option value="en">English</option><option value="ta">தமிழ்</option></select><span class="user-pill" id="topUser">Welcome, Learner</span></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-btn active" data-page="dashboard"><span>⌂</span><span data-i18n="dashboard">Dashboard</span></button>
+  <button class="nav-btn" data-page="courses"><span>▦</span><span data-i18n="courses">Course catalog</span></button>
+  <button class="nav-btn" data-page="roadmap"><span>⌁</span><span data-i18n="roadmap">AI roadmap</span></button>
+  <button class="nav-btn" data-page="exam"><span>✓</span><span data-i18n="exam">Assessment</span></button>
+  <button class="nav-btn" data-page="certificate"><span>✧</span><span data-i18n="certificates">Certificates</span></button>
+  <button class="nav-btn" data-page="profile"><span>◉</span><span data-i18n="profile">My profile</span></button>
+  <div class="side-note"><strong>Build your future.</strong><br>Small learning steps lead to measurable skills. Your progress is saved in this browser.</div>
+</aside>
+<main class="main">
+<section class="page active" id="dashboard">
+  <div class="welcome"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1 id="greeting">Welcome to SkillForge AI 👋</h1><p>Turn your curiosity into skills. Learn with a clear path, test what you know and celebrate your progress.</p></div><button class="primary" onclick="showPage('courses')">Explore courses →</button></div>
+  <div class="hero"><div><h2>Build skills. Prove your progress.</h2><p>Choose a learning track and follow a structured roadmap designed to help you move from fundamentals to practical confidence.</p><button class="primary" onclick="showPage('roadmap')">View my learning path</button></div><div class="hero-stat"><strong id="heroCourses">0</strong><span>COURSES STARTED</span></div></div>
+  <div class="stats"><div class="stat"><small>Courses enrolled</small><strong id="statEnrolled">0</strong></div><div class="stat"><small>Assessments passed</small><strong id="statPassed">0</strong></div><div class="stat"><small>Certificates earned</small><strong id="statCerts">0</strong></div></div>
+  <div class="section-head"><div><h2>Recommended learning tracks</h2><p>Start with a topic that interests you.</p></div><button class="secondary" onclick="showPage('courses')">View all</button></div>
+  <div class="course-grid" id="dashboardCourses"></div>
+</section>
+<section class="page" id="courses">
+  <div class="welcome"><div><div class="eyebrow">EXPLORE & ENROLL</div><h1>Course catalog</h1><p>Choose a skill and start building your knowledge one module at a time.</p></div></div>
+  <div class="course-grid" id="allCourses"></div>
+</section>
+<section class="page" id="roadmap">
+  <div class="welcome"><div><div class="eyebrow">PERSONALIZED LEARNING PATH</div><h1>AI learning roadmap</h1><p>Select a course to view its recommended sequence of learning milestones.</p></div></div>
+  <div class="panel"><div class="field"><label for="roadCourse">Choose your learning track</label><select id="roadCourse"></select></div><button class="primary" onclick="generateRoadmap()">Generate my roadmap</button><div class="notice">Demo disclosure: this version uses predefined learning-path templates to simulate AI recommendations. A real generative-AI service can be connected in a future version.</div><div id="roadmapContent" class="roadmap"><div class="empty">Choose a course and generate your learning roadmap.</div></div></div>
+</section>
+<section class="page" id="exam">
+  <div class="welcome"><div><div class="eyebrow">CHECK YOUR KNOWLEDGE</div><h1>Skill assessment</h1><p>Answer 15 questions. You need at least 13 correct answers to earn a demo certificate.</p></div></div>
+  <div class="panel"><div class="field"><label for="examCourse">Assessment topic</label><select id="examCourse"></select></div><div class="notice">Practice assessment: this demo quiz runs in your browser. Basic tab-switch warnings are recorded while the assessment is open; this is not secure or professional-grade online proctoring.</div><div id="quizArea"><div class="empty">Select a topic to load its assessment.</div></div><div id="examResult"></div></div>
+</section>
+<section class="page" id="certificate">
+  <div class="welcome"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h1>Certificates</h1><p>View and print certificates earned by passing a SkillForge AI demo assessment.</p></div></div>
+  <div id="certificateList"></div>
+  <div class="notice">These are project-demo certificates issued by this application. They are not accredited academic or industry certifications. Verification records are stored only in this browser.</div>
+</section>
+<section class="page" id="profile">
+  <div class="welcome"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>Learner profile</h1><p>Set your display name and review your learning activity.</p></div></div>
+  <div class="panel"><div class="field"><label for="learnerName">Your name</label><input id="learnerName" maxlength="60" placeholder="Enter your name"></div><div class="field"><label for="learnerEmail">Email (optional)</label><input id="learnerEmail" type="email" placeholder="you@example.com"></div><button class="primary" onclick="saveProfile()">Save profile</button><div id="profileMessage" class="muted" style="font-size:12px;margin-top:10px"></div><div style="margin-top:22px"><h2>Learning summary</h2><div class="profile-row"><span>Enrolled courses</span><strong id="profileEnrolled">0</strong></div><div class="profile-row"><span>Assessments passed</span><strong id="profilePassed">0</strong></div><div class="profile-row"><span>Certificates earned</span><strong id="profileCerts">0</strong></div></div></div>
+</section>
+<div class="footer">SkillForge AI · Educational project prototype · Built for learning and demonstration</div>
+</main>
+</div>
+</div>
+<script>
+const courses=[
+{
+id:"python",
+title:"Python Programming",
+icon:"🐍",
+level:"Beginner",
+duration:"4 learning units",
+desc:"Build a strong foundation in programming, logic and problem solving.",
+topics:["Python overview and setup","Variables, data types and operators","Conditions, loops and functions","Collections and object-oriented basics"],
+questions:[
+["Which keyword is used to define a function in Python?",["function","def","fun","define"],1],
+["Which data type stores True or False?",["int","str","bool","list"],2],
+["Which symbol starts a single-line comment?",["//","#","<!--","*"],1],
+["Which function displays output in Python?",["show()","display()","print()","output()"],2],
+["Which operator is used for exponentiation?",["*","**","//","%"],1],
+["Which data type stores an ordered collection that can be changed?",["tuple","list","str","int"],1],
+["Which keyword is used for a conditional statement?",["repeat","if","loop","check"],1],
+["Which loop is commonly used to iterate over a sequence?",["for","switch","do","case"],0],
+["What is the result of 10 // 3?",["3.33","3","1","0"],1],
+["Which keyword is used to create a class?",["object","define","class","struct"],2],
+["Which method is called automatically when a new object is initialized?",["start()","__init__()","main()","create()"],1],
+["Which collection stores key-value pairs?",["list","tuple","dictionary","set"],2],
+["Which keyword is used to handle exceptions?",["catch","error","try","check"],2],
+["What does len() return?",["Memory size","Number of items","Data type","Largest value"],1],
+["Which keyword is used to import a module?",["include","using","import","require"],2]
+]
+},
+
+{id:"java",title:"Java Programming",icon:"☕",level:"Beginner",duration:"4 learning units",desc:"Understand Java fundamentals, object-oriented programming and classes.",topics:["Java and the JVM","Variables, types and operators","Control flow and methods","Classes, objects and inheritance"],questions:[
+["Which method is the usual entry point of a Java application?",["start()","main()","run()","init()"],1],
+["Which keyword creates an object in Java?",["make","class","new","this"],2],
+["Which concept bundles data and methods together?",["Encapsulation","Iteration","Compilation","Casting"],0],
+["Which data type stores a whole number?",["boolean","int","char[]","String"],1],
+["Which symbol ends most Java statements?",[".",":",";",","] ,2],
+["Which keyword is used to inherit a class?",["implements","extends","inherits","super"],1],
+["Which access modifier makes a member accessible only inside its class?",["public","protected","private","default"],2],
+["Which operator checks equality of primitive values?",["=","==","!=","equals"],1],
+["Which loop executes while a condition remains true?",["while","switch","case","class"],0],
+["Which keyword refers to the current object?",["self","this","current","object"],1],
+["Which Java type represents true or false?",["int","char","boolean","float"],2],
+["Which block is used to handle an exception?",["catch","final","throws","import"],0],
+["Which collection does not allow duplicate elements?",["ArrayList","HashSet","LinkedList","Vector"],1],
+["What does JVM stand for?",["Java Variable Method","Java Virtual Machine","Joint Virtual Memory","Java Verified Mode"],1],
+["Which keyword prevents a class from being inherited?",["static","const","final","private"],2]
+]},
+{id:"web",title:"Web Development",icon:"🌐",level:"Beginner",duration:"4 learning units",desc:"Create responsive websites using HTML, CSS and JavaScript.",topics:["How the web works and HTML","CSS selectors and layouts","JavaScript variables and events","Responsive design and accessibility"],questions:[
+["What does HTML primarily define?",["Page structure","Database storage","Server hardware","Image editing"],0],
+["Which CSS property changes text colour?",["font-style","color","background-image","display"],1],
+["Which language adds interaction to web pages?",["SQL","JavaScript","HTML","CSS"],1],
+["Which HTML element creates a hyperlink?",["<link>","<a>","<href>","<url>"],1],
+["Which attribute provides alternative text for an image?",["src","title","alt","name"],2],
+["Which CSS selector targets an element by its id?",[".","#",":","*"],1],
+["Which CSS layout system is designed for one-dimensional layouts?",["Grid","Flexbox","Float only","Table"],1],
+["Which JavaScript keyword declares a block-scoped variable that can change?",["const","let","static","define"],1],
+["Which method selects an element by its id?",["getElementById()","queryAll()","selectId()","getClass()"],0],
+["Which event occurs when a user clicks an element?",["change","submit","click","load"],2],
+["What does CSS stand for?",["Computer Style Syntax","Cascading Style Sheets","Creative Sheet System","Colourful Style Source"],1],
+["Which HTML element is used for the largest standard heading?",["<head>","<h6>","<h1>","<title>"],2],
+["Which property adds space inside an element's border?",["margin","padding","outline","gap-only"],1],
+["Which HTTP method is commonly used to retrieve a resource?",["POST","DELETE","GET","PATCH"],2],
+["What is responsive web design intended to do?",["Adapt layouts to different screen sizes","Make every page load audio","Replace HTML","Store passwords"],0]
+]},
+{id:"embedded",title:"Embedded Systems",icon:"🔌",level:"ECE track",duration:"4 learning units",desc:"Explore microcontrollers, sensors, input/output and embedded design.",topics:["Embedded system fundamentals","Microcontrollers and GPIO","Sensors, actuators and interfaces","Embedded applications and testing"],questions:[
+["What is a microcontroller?",["A complete small computer on a chip","A display cable","A database","A web browser"],0],
+["Which component commonly measures temperature?",["LED","Temperature sensor","Relay","Resistor only"],1],
+["GPIO commonly stands for:",["General Purpose Input/Output","Global Program Internet Option","Graphical Port Input Output","General Power Integrated Oscillator"],0],
+["Which memory usually stores a microcontroller program?",["Flash memory","Cache only","Register file only","SDRAM only"],0],
+["What is the main role of an ADC?",["Convert digital to analogue","Convert analogue to digital","Amplify current","Store a program"],1],
+["Which device converts an electrical signal into light?",["Thermistor","LED","LDR","Relay"],1],
+["What does a watchdog timer help detect?",["Low screen brightness","A program that has stopped responding","High network speed","Memory formatting"],1],
+["Which interface commonly uses SDA and SCL lines?",["UART","SPI","I2C","USB"],2],
+["What is an actuator used for?",["To perform a physical action","To store source code","To measure time only","To compile firmware"],0],
+["Which unit is commonly used for clock frequency?",["Volt","Hertz","Ohm","Coulomb"],1],
+["What does PWM control by changing duty cycle?",["Average power delivered to a load","Program memory size","CPU instruction count","Sensor address"],0],
+["Which communication is asynchronous and commonly uses TX and RX?",["UART","I2C","SPI","CAN only"],0],
+["What is firmware?",["Software stored to control embedded hardware","A type of battery","A circuit board material","A mechanical switch"],0],
+["Which sensor detects nearby objects without physical contact?",["Ultrasonic sensor","Fuse","Push button","Crystal oscillator"],0],
+["Why is debouncing used with a mechanical switch?",["To avoid multiple false transitions","To increase supply voltage","To store data","To reduce clock frequency"],0]
+]},
+{id:"vlsi",title:"VLSI Design",icon:"◈",level:"ECE track",duration:"4 learning units",desc:"Learn digital design concepts and the foundations of chip development.",topics:["Digital logic foundations","Combinational and sequential circuits","HDL concepts and RTL design","VLSI design flow overview"],questions:[
+["VLSI stands for:",["Very Large Scale Integration","Variable Logic System Interface","Visual Large Signal Input","Very Low Speed Integration"],0],
+["Which circuit stores one bit of information?",["Adder","Multiplexer","Flip-flop","Decoder"],2],
+["RTL commonly means:",["Register Transfer Level","Real Time Link","Resistor Transistor Logic","Run Time Loop"],0],
+["Which logic gate produces 1 only when all inputs are 1?",["OR","AND","XOR","NOR"],1],
+["How many bits are represented by a single binary digit?",["1","2","4","8"],0],
+["Which circuit selects one of many input signals?",["Decoder","Multiplexer","Counter","Comparator"],1],
+["Which circuit converts a binary code into one active output line?",["Encoder","Decoder","Adder","Register"],1],
+["Which HDL is commonly used to describe digital hardware?",["HTML","Verilog","SQL","CSS"],1],
+["Which circuit output depends only on current inputs?",["Sequential","Combinational","Clocked register","Counter"],1],
+["Which component provides timing reference in synchronous circuits?",["Clock","Resistor","LED","Fuse"],0],
+["What is the purpose of a testbench in HDL simulation?",["Apply test inputs and check outputs","Fabricate the chip","Route metal layers","Increase supply voltage"],0],
+["Which gate gives the complement of an input?",["AND","NOT","OR","XOR"],1],
+["What is synthesis in digital design?",["Convert RTL into a gate-level representation","Print a circuit diagram","Measure chip temperature","Write documentation only"],0],
+["Which flip-flop is commonly used to store one bit?",["D flip-flop","Half adder","Multiplexer","Decoder"],0],
+["What does timing analysis check?",["Whether signal paths meet timing requirements","The colour of the layout","The file name","The number of comments"],0]
+]},
+{id:"data",title:"Data Analytics",icon:"📊",level:"Beginner",duration:"4 learning units",desc:"Discover how to organize, interpret and communicate data insights.",topics:["Data and analytics fundamentals","Spreadsheets and data cleaning","Charts and descriptive statistics","Communicating data insights"],questions:[
+["What is data cleaning?",["Deleting all records","Finding and correcting data issues","Encrypting a website","Designing a logo"],1],
+["Which chart is useful for comparing categories?",["Bar chart","Scatter of random points only","Network map","Flowchart"],0],
+["What does the mean represent?",["Middle value","Most frequent value","Arithmetic average","Largest value"],2],
+["What is a dataset?",["A collection of related data","A programming language","A computer cable","A chart title"],0],
+["Which measure is the middle value in ordered data?",["Mean","Median","Range","Mode"],1],
+["Which measure identifies the most frequent value?",["Mode","Median","Mean","Variance"],0],
+["What does a filter do in a spreadsheet?",["Show rows that meet selected conditions","Delete the workbook","Change every formula","Encrypt the file"],0],
+["Which chart is often used to show a trend over time?",["Pie chart","Line chart","Treemap","Radar chart"],1],
+["What does CSV commonly stand for?",["Comma-Separated Values","Computer Saved Version","Column Style View","Central System Variable"],0],
+["What is an outlier?",["A value unusually far from other observations","The average value","A column heading","A missing worksheet"],0],
+["What does correlation describe?",["Association between variables","Proof of causation","A data type","A chart colour"],0],
+["Which spreadsheet symbol usually begins a formula?",["#","=","@","&"],1],
+["What is data visualization?",["Presenting data graphically","Deleting duplicate files","Writing machine code","Compressing a database"],0],
+["Why should missing values be examined?",["They can affect analysis and conclusions","They always mean zero","They improve every chart","They are never important"],0],
+["What is the purpose of a dashboard?",["Display important information and metrics together","Replace all raw data","Run computer hardware","Create passwords"],0]
+]}
+];
+const storeKey="skillforge_demo_v1";
+let state=loadState(),activeExam=null,tabWarnings=0,activeQuestions=[];
+function loadState(){try{let saved=JSON.parse(localStorage.getItem(storeKey))||{};return {...{name:"",email:"",enrolled:[],passed:[],certificates:[],language:"en",questionHistory:{}},...saved,questionHistory:saved.questionHistory||{}}}catch(e){return{name:"",email:"",enrolled:[],passed:[],certificates:[],language:"en",questionHistory:{}}}}
+function saveState(){localStorage.setItem(storeKey,JSON.stringify(state));updateStats()}
+function courseCard(c){let enrolled=state.enrolled.includes(c.id);return `<article class="card course"><div class="course-icon">${c.icon}</div><div class="meta"><span class="tag">${c.level}</span><span>${c.duration}</span></div><h3>${c.title}</h3><p>${c.desc}</p><div class="course-foot"><span class="muted" style="font-size:11px">${enrolled?"Enrolled":"Structured learning path"}</span><button class="${enrolled?"secondary":"primary"}" onclick="enroll('${c.id}')">${enrolled?"View roadmap":"Enroll now"}</button></div></article>`}
+function renderCourses(){document.getElementById("dashboardCourses").innerHTML=courses.slice(0,3).map(courseCard).join("");document.getElementById("allCourses").innerHTML=courses.map(courseCard).join("");["roadCourse","examCourse"].forEach(id=>{let el=document.getElementById(id),old=el.value;el.innerHTML=courses.map(c=>`<option value="${c.id}">${c.title}</option>`).join("");if(old)el.value=old})}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));if(id==="certificate")renderCertificates();if(id==="profile")fillProfile();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function enroll(id){if(!state.enrolled.includes(id)){state.enrolled.push(id);saveState()}renderCourses();document.getElementById("roadCourse").value=id;showPage("roadmap");generateRoadmap()}
+function generateRoadmap(){let c=courses.find(x=>x.id===document.getElementById("roadCourse").value);if(!c)return;let done=state.passed.includes(c.id);document.getElementById("roadmapContent").innerHTML=c.topics.map((t,i)=>`<div class="road-item"><div class="stepno">${done?"✓":i+1}</div><div><h3>${t}</h3><p>${i===0?"Start with the core ideas and key terminology.":i===1?"Study the main concepts and understand how they connect.":i===2?"Work through examples and practical applications.":"Review the unit and prepare for the course assessment."}</p></div></div>`).join("")+`<div style="margin-top:8px"><button class="primary" onclick="showPage('exam');document.getElementById('examCourse').value='${c.id}';loadQuiz()">${done?"Retake":"Take"} course assessment →</button></div>`}
+
+function shuffleArray(items){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function loadQuiz(){
+  let id=document.getElementById("examCourse").value,c=courses.find(x=>x.id===id);
+  if(!c)return;
+  activeExam=id;tabWarnings=0;document.getElementById("examResult").innerHTML="";
+  // Keep all 15 questions and their choices in a stable order on every refresh.
+  // Escape text so HTML examples such as <a> and <h1> display as answer choices.
+  activeQuestions=c.questions.map(q=>({text:q[0],options:q[1].slice(),answer:q[2]}));
+  document.getElementById("quizArea").innerHTML=activeQuestions.map((q,i)=>`
+    <div class="quiz-question"><h3>${i+1}. ${escapeHtml(q.text)}</h3>
+      ${q.options.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${escapeHtml(o)}</label>`).join("")}
+    </div>`).join("")+`<button class="primary" style="margin-top:18px" onclick="submitExam()">Submit assessment</button>`;
+}
+function submitExam(){
+  if(!activeExam||!activeQuestions.length)return;
+  let score=0,answered=0,details=[];
+  activeQuestions.forEach((q,i)=>{let a=document.querySelector(`input[name="q${i}"]:checked`);if(a){answered++;if(Number(a.value)===q.answer)score++}details.push({q,selected:a?Number(a.value):-1,correct:a?Number(a.value)===q.answer:false})});
+  if(answered<activeQuestions.length){alert("Please answer all 15 questions before submitting.");return}
+  let pct=Math.round(score/activeQuestions.length*100),passed=score>=13;
+  let review=details.map((d,i)=>`<div style="padding:12px 0;border-top:1px solid #ccebdd"><strong>${i+1}. ${d.q.text}</strong><p style="margin:6px 0;color:${d.correct?'#176746':'#a12b2b'}">${d.correct?'Correct':'Incorrect'} — Your answer: ${d.q.options[d.selected]}</p>${d.correct?'':`<p style="margin:4px 0;color:#176746">Correct answer: <strong>${d.q.options[d.q.answer]}</strong></p>`}</div>`).join("");
+  document.getElementById("examResult").innerHTML=`<div class="result"><strong>${passed?"Assessment passed! 🎉":"Keep practising!"}</strong><p>Your score: ${score}/15 (${pct}%). ${passed?"You are eligible for a demo certificate.":"You need at least 13/15 to pass. Review the roadmap and try again."}</p>${passed?`<button class="primary" onclick="issueCertificate('${activeExam}')">Generate certificate</button>`:""}<h3 style="margin-top:18px">Answer review</h3>${review}</div>`;
+  if(passed&&!state.passed.includes(activeExam)){state.passed.push(activeExam);saveState()}
+  document.querySelectorAll('#quizArea input').forEach(el=>el.disabled=true);
+  let submit=document.querySelector('#quizArea button');if(submit)submit.disabled=true;
+}
+function issueCertificate(id){let c=courses.find(x=>x.id===id);if(!state.name){let n=prompt("Enter your name for the certificate:");if(!n||!n.trim()){alert("Please enter a name in your profile first.");showPage("profile");return}state.name=n.trim()}let existing=state.certificates.find(x=>x.courseId===id);if(!existing){let cert={courseId:id,course:c.title,name:state.name,date:new Date().toLocaleDateString(),code:"SF-"+Date.now().toString(36).toUpperCase()};state.certificates.push(cert)}saveState();renderCertificates();showPage("certificate")}
+function renderCertificates(){let el=document.getElementById("certificateList");if(!state.certificates.length){el.innerHTML='<div class="empty">No certificates yet. Pass a course assessment to earn your first demo certificate.</div>';return}el.innerHTML=state.certificates.map((c,i)=>`<div class="panel" style="margin-bottom:15px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><strong>${c.course}</strong><div class="muted" style="font-size:12px">Issued ${c.date} · ${c.code}</div></div><button class="primary" onclick="printCertificate(${i})">View / print PDF</button></div></div>`).join("")}
+function printCertificate(i){let c=state.certificates[i],w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print your certificate.");return}w.document.write(`<!doctype html><html><head><title>SkillForge AI Certificate</title><style>body{font-family:Georgia,serif;background:#fffdf5;color:#39351f;text-align:center;padding:35px}.cert{border:10px double #c9b978;padding:55px 25px;max-width:850px;margin:auto}.small{letter-spacing:4px;color:#8b702c}.title{font-size:42px;color:#8b702c;margin:25px}.name{font-size:34px;border-bottom:1px solid #c9b978;display:inline-block;padding:10px 45px}.course{font-size:24px;font-weight:bold}@media print{button{display:none}}</style></head><body><div class="cert"><div class="small">SKILLFORGE AI · CERTIFICATE OF ACHIEVEMENT</div><div class="title">Certificate of Completion</div><p>This certificate is presented to</p><div class="name">${escapeHtml(c.name)}</div><p>for successfully passing the practice assessment in</p><p class="course">${escapeHtml(c.course)}</p><p>Issued on ${escapeHtml(c.date)}</p><p>Certificate ID: ${escapeHtml(c.code)}</p><p style="margin-top:45px">SkillForge AI · Educational project demonstration</p><button onclick="window.print()">Print / Save as PDF</button></div></body></html>`);w.document.close()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function saveProfile(){state.name=document.getElementById("learnerName").value.trim();state.email=document.getElementById("learnerEmail").value.trim();saveState();document.getElementById("profileMessage").textContent="Profile saved in this browser.";updateGreeting()}
+function fillProfile(){document.getElementById("learnerName").value=state.name;document.getElementById("learnerEmail").value=state.email;document.getElementById("profileEnrolled").textContent=state.enrolled.length;document.getElementById("profilePassed").textContent=state.passed.length;document.getElementById("profileCerts").textContent=state.certificates.length}
+function updateGreeting(){document.getElementById("greeting").textContent=state.name?`Welcome back, ${state.name} 👋`:"Welcome to SkillForge AI 👋";document.getElementById("topUser").textContent=state.name?`Welcome, ${state.name}`:"Welcome, Learner"}
+function updateStats(){document.getElementById("statEnrolled").textContent=state.enrolled.length;document.getElementById("statPassed").textContent=state.passed.length;document.getElementById("statCerts").textContent=state.certificates.length;document.getElementById("heroCourses").textContent=state.enrolled.length;fillProfile()}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&document.getElementById("exam").classList.contains("active")&&activeExam){tabWarnings++;if(!document.querySelector("#examResult .result")){let note=document.getElementById("examResult");note.innerHTML=`<div class="notice">Assessment activity note: the browser tab was switched or hidden ${tabWarnings} time(s). This is only a basic demo event log.</div>`}}});
+const translations={ta:{dashboard:"முகப்பு",courses:"பாடப் பட்டியல்",roadmap:"AI கற்றல் வழித்தடம்",exam:"மதிப்பீடு",certificates:"சான்றிதழ்கள்",profile:"என் சுயவிவரம்"}};
+document.getElementById("language").addEventListener("change",e=>{state.language=e.target.value;saveState();document.querySelectorAll("[data-i18n]").forEach(el=>{let key=el.dataset.i18n;el.textContent=e.target.value==="ta"?(translations.ta[key]||key):({dashboard:"Dashboard",courses:"Course catalog",roadmap:"AI roadmap",exam:"Assessment",certificates:"Certificates",profile:"My profile"}[key])})});
+function init(){document.getElementById("language").value=state.language||"en";renderCourses();updateStats();updateGreeting();fillProfile();if(state.language==="ta")document.getElementById("language").dispatchEvent(new Event("change"))}
+init();loadQuiz();
+</script>
+</body>
+</html>
